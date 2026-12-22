@@ -1,0 +1,47 @@
+@base = https://localhost:7146
+ 
+GET {{base}}/api/products
+Accept: application/json
+ 
+###
+GET {{base}}/api/products/1
+Accept: application/json
+ ###
+GET {{base}}/api/products/9999
+ 
+###
+GET {{base}}/openapi/v1.json
+
+###
+
+POST {{base}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "price": 89.90,
+  "stock": 10
+}
+###
+PUT {{base}}/api/products/3
+Content-Type: application/json
+ 
+{
+  "name": "Keyboard",
+  "price": 79.90,
+  "stock": 15
+}
+###
+DELETE {{base}}/api/products/3
+ 
+###
+GET {{base}}/api/products/3
+###
+POST {{base}}/api/products
+Content-Type: application/json
+ 
+{
+  "name": "",
+  "price": -10,
+  "stock": -1
+}
